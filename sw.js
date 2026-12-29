@@ -1,5 +1,5 @@
 // garde le jeu sur le téléphone pour y jouer sans réseau
-const C='bille-efba7bcf',L=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+const C='bille-6ebdba94',L=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.url.includes('/sw.js'))return;const page=e.request.mode==='navigate';
