@@ -1,5 +1,5 @@
 // garde le jeu sur le téléphone pour y jouer sans réseau
-const C='bille-7a38472e',L=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+const C='bille-f7367569',L=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
 // seuls le jeu, sa police et ses outils sont gardés : jamais les records ni la liaison entre téléphones
 const garde=u=>u.origin===self.location.origin||/(^|\.)(jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname);
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
