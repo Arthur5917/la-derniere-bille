@@ -1,7 +1,9 @@
 // garde le jeu sur le téléphone pour y jouer sans réseau
-const C='bille-6b7edaa6',L=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+const C='bille-7a38472e',L=['./','manifest.webmanifest','icone-192.png','icone-512.png'];
+// seuls le jeu, sa police et ses outils sont gardés : jamais les records ni la liaison entre téléphones
+const garde=u=>u.origin===self.location.origin||/(^|\.)(jsdelivr\.net|unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname);
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.url.includes('/sw.js'))return;const page=e.request.mode==='navigate';
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||e.request.url.includes('/sw.js')||!garde(new URL(e.request.url)))return;const page=e.request.mode==='navigate';
   const reseau=()=>(page?fetch(e.request.url,{cache:'no-cache'}):fetch(e.request)).then(r=>{if(r.ok||r.type==='opaque'){const k=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(page?'./':e.request,k)))}return r});
   e.respondWith(page?reseau().catch(()=>caches.match('./')):caches.match(e.request).then(r=>r||reseau()))});
