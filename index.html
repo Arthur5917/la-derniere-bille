@@ -414,9 +414,9 @@ const trois=()=>{try{const c=document.createElement('canvas'),g=c.getContext('we
 const aide=()=>{const l=document.getElementById('logo');if(!l||l.classList.contains('film')||l.classList.contains('titre')&&!gardien.coupe||l.querySelector('.pb'))return;const t=trois(),os=/OS (\d+(?:_\d+)*)|Android ([\d.]+)/.exec(navigator.userAgent),d=document.createElement('div');d.className='pb';
  const x=t==='refusee'?['Ton téléphone bloque la 3D.','Sur iPhone, regarde dans Réglages > Confidentialité et sécurité > Mode Isolement. S\'il est activé, il bloque le jeu.']:t==='perdue'||gardien.coupe?['La 3D s\'est coupée au démarrage.','Ferme les autres applis, puis réessaie. Si ça continue, redémarre ton téléphone.']:['Le jeu n\'arrive pas à s\'ouvrir.','Envoie une capture de cet écran.'];
  d.innerHTML='<p></p><p class="ex"></p><button>Réessayer</button><small></small>';const[a,b]=d.querySelectorAll('p');a.textContent=x[0];b.textContent=x[1];
- d.querySelector('small').textContent=['ve6de',os?'iOS/Android '+(os[1]||os[2]).replace(/_/g,'.'):'','3D '+t,'essai '+n,...er.slice(0,2)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(2);l.classList.remove('titre');l.append(d)};
+ d.querySelector('small').textContent=['v9e95',os?'iOS/Android '+(os[1]||os[2]).replace(/_/g,'.'):'','3D '+t,'essai '+n,...er.slice(0,2)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(2);l.classList.remove('titre');l.append(d)};
 window.gardien=aide;gardien.coupe=0;gardien.va=va;gardien.ok=()=>{vu=1};
-let ne=0,te=0;const plante=gardien.plante=x=>{if(document.querySelector('.plante'))return;const os=/OS (\d+(?:_\d+)*)/.exec(navigator.userAgent),d=document.createElement('div');d.className='plante';d.setAttribute('role','alert');d.innerHTML='<p></p><small></small><button>Recharger</button>';d.querySelector('p').textContent=x+' Envoie une capture de cet écran.';d.querySelector('small').textContent=['ve6de',os?'iOS '+os[1].replace(/_/g,'.'):'',...er.slice(-1)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(n);document.body.append(d)};
+let ne=0,te=0;const plante=gardien.plante=x=>{if(document.querySelector('.plante'))return;const os=/OS (\d+(?:_\d+)*)/.exec(navigator.userAgent),d=document.createElement('div');d.className='plante';d.setAttribute('role','alert');d.innerHTML='<p></p><small></small><button>Recharger</button>';d.querySelector('p').textContent=x+' Envoie une capture de cet écran.';d.querySelector('small').textContent=['v9e95',os?'iOS '+os[1].replace(/_/g,'.'):'',...er.slice(-1)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(n);document.body.append(d)};
 const rate=()=>{if(vu)return;vu=1;setTimeout(()=>{if(window.LDB)return;const t=trois();if(n<2&&t!=='refusee')va(n+1);else aide()},900)};
 addEventListener('error',e=>{er.push(e.message?String(e.message).slice(0,110)+(e.lineno?' ('+e.lineno+':'+e.colno+')':''):'fichier non chargé');if(!window.LDB)return rate();const t=performance.now();ne=t-te<400?ne+1:1;te=t;if(ne>20)plante('Le jeu a planté.')},true);
 addEventListener('unhandledrejection',e=>er.push(String(e.reason).slice(0,110)));
@@ -2844,7 +2844,7 @@ if(!am_.duo){am_.duo=1;am_.n=0}am_.l=0;if(!AMI.includes(am_.n))am_.n=0;
 const direct_=()=>!!T?.o.live,maint=()=>performance.now();
 const LETTRES='BCDFGHJKLMNPRSTVWXZ',codeSalle=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(x=>LETTRES[x%19]).join('');
 const dire=m=>{try{DIR.c?.dire(m)}catch(e){}};
-const VERSION='e6de0a6a';
+const VERSION='9e953cd1';
 /* ============ RECORD COMMUN PAR MAP ============
    Une base Firebase lue et écrite par de simples requêtes. Chaque téléphone a un identifiant anonyme et n'écrit que son propre meilleur temps.
    Tout part tout seul ; sans pseudo, le joueur s'appelle « Joueur 482 ». Tant que url est vide, tout reste caché. Changer serie si les tracés changent. */
@@ -2864,8 +2864,8 @@ async function envoyerRec(){if(!commun())return;if(RC.occ){RC.enc=1;return}RC.oc
 const cleN=(u,n)=>{const k=nomPropre(u===co_().u?nomR():n).toLowerCase();return!k||/^joueur( \d+)?$/.test(k)?'#'+u:k},mienC=q=>!!q&&(q.u===co_().u||!!am_.nom&&cleN(q.u,q.n)===cleN(co_().u));
 const unParNom=L=>{const v=new Set;return L.filter(q=>{const k=cleN(q.u,q.n);return!v.has(k)&&v.add(k)})};
 async function lireRec(id){if(!commun(id))return;if(Date.now()-(RC.vu[id]||0)>8000){const r=await web_(noeud_(id)+'.json?orderBy=%22t%22&limitToFirst=50');if(r.ok){RC.vu[id]=Date.now();const L=RC.l[id]=unParNom(Object.entries(r.d||{}).filter(([,q])=>q&&+q.t>0).map(([u,q])=>({u,n:nomPropre(q.n)||'Joueur',t:+q.t})).sort((a,b)=>a.t-b.t));co_().top[id]=L[0]||0;garder()}else RC.l[id]??=null}majCommun(id)}
-const nomC=q=>mienC(q)?'toi':esc(q.n),texteC=id=>{const q=co_().top[id];return q?`<b>${chro(q.t)}</b> par ${nomC(q)}`:q===0?'À prendre':RC.l[id]===null?'Pas de réseau':'…'};
-const rangeC=(q,i)=>{const m=mienC(q);return`<div role="row" class="${m?'moi':''}"><b>${i}</b><span>${m?'Toi':esc(q.n)}</span><em>${chro(q.t)}</em></div>`};
+const nomC=q=>mienC(q)?esc(nomPropre(am_.nom))||'toi':esc(q.n),texteC=id=>{const q=co_().top[id];return q?`<b>${chro(q.t)}</b> par ${nomC(q)}`:q===0?'À prendre':RC.l[id]===null?'Pas de réseau':'…'};
+const rangeC=(q,i)=>{const m=mienC(q);return`<div role="row" class="${m?'moi':''}"><b>${i}</b><span>${m?esc(nomPropre(am_.nom))||'Toi':esc(q.n)}</span><em>${chro(q.t)}</em></div>`};
 const troisC=id=>{const L=RC.l[id];if(!L)return`<p>${L===null?'Pas de réseau':'Chargement…'}</p>`;if(!L.length)return'<p>Aucun temps ici. Fais le premier !</p>';const k=L.findIndex(mienC),v=L.map((q,i)=>[q,i+1]);return(k>2?[v[0],v[1],v[k]]:v.slice(0,3)).map(a=>rangeC(...a)).join('')};
 const ligneC=id=>{if(!commun(id))return'';lireRec(id);lireTr(id);return`<button class="cm_" data-u="records" data-v="${id}" aria-label="Voir tous les records de la map"><span>Records de la map</span><em data-cm="${id}">${texteC(id)}</em><i>Voir tout</i>${IC.d}<div class="cmt_" data-ct="${id}">${troisC(id)}</div></button>`};
 function majCommun(id){document.querySelectorAll(`[data-cm="${id}"]`).forEach(e=>e.innerHTML=texteC(id));document.querySelectorAll(`[data-ct="${id}"]`).forEach(e=>e.innerHTML=troisC(id));document.querySelectorAll(`[data-cf="${id}"]`).forEach(e=>e.innerHTML=texteF(id,+e.dataset.t));const l=$('lcm_');if(l&&l.dataset.id===id)l.innerHTML=listeC(id)}
