@@ -320,9 +320,9 @@ const trois=()=>{try{const c=document.createElement('canvas'),g=c.getContext('we
 const aide=()=>{const l=document.getElementById('logo');if(!l||l.classList.contains('film')||l.classList.contains('titre')&&!gardien.coupe||l.querySelector('.pb'))return;const t=trois(),os=/OS (\d+(?:_\d+)*)|Android ([\d.]+)/.exec(navigator.userAgent),d=document.createElement('div');d.className='pb';
  const x=t==='refusee'?['Ton téléphone bloque la 3D.','Sur iPhone, regarde dans Réglages > Confidentialité et sécurité > Mode Isolement. S\'il est activé, il bloque le jeu.']:t==='perdue'||gardien.coupe?['La 3D s\'est coupée au démarrage.','Ferme les autres applis, puis réessaie. Si ça continue, redémarre ton téléphone.']:['Le jeu n\'arrive pas à s\'ouvrir.','Envoie une capture de cet écran.'];
  d.innerHTML='<p></p><p class="ex"></p><button>Réessayer</button><small></small>';const[a,b]=d.querySelectorAll('p');a.textContent=x[0];b.textContent=x[1];
- d.querySelector('small').textContent=['v5541',os?'iOS/Android '+(os[1]||os[2]).replace(/_/g,'.'):'','3D '+t,'essai '+n,...er.slice(0,2)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(2);l.classList.remove('titre');l.append(d)};
+ d.querySelector('small').textContent=['v53e9',os?'iOS/Android '+(os[1]||os[2]).replace(/_/g,'.'):'','3D '+t,'essai '+n,...er.slice(0,2)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(2);l.classList.remove('titre');l.append(d)};
 window.gardien=aide;gardien.coupe=0;gardien.va=va;gardien.ok=()=>{vu=1};
-let ne=0,te=0;const plante=gardien.plante=x=>{if(document.querySelector('.plante'))return;const os=/OS (\d+(?:_\d+)*)/.exec(navigator.userAgent),d=document.createElement('div');d.className='plante';d.setAttribute('role','alert');d.innerHTML='<p></p><small></small><button>Recharger</button>';d.querySelector('p').textContent=x+' Envoie une capture de cet écran.';d.querySelector('small').textContent=['v5541',os?'iOS '+os[1].replace(/_/g,'.'):'',...er.slice(-1)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(n);document.body.append(d)};
+let ne=0,te=0;const plante=gardien.plante=x=>{if(document.querySelector('.plante'))return;const os=/OS (\d+(?:_\d+)*)/.exec(navigator.userAgent),d=document.createElement('div');d.className='plante';d.setAttribute('role','alert');d.innerHTML='<p></p><small></small><button>Recharger</button>';d.querySelector('p').textContent=x+' Envoie une capture de cet écran.';d.querySelector('small').textContent=['v53e9',os?'iOS '+os[1].replace(/_/g,'.'):'',...er.slice(-1)].filter(Boolean).join(' · ');d.querySelector('button').onclick=()=>va(n);document.body.append(d)};
 const rate=()=>{if(vu)return;vu=1;setTimeout(()=>{if(window.LDB)return;const t=trois();if(n<2&&t!=='refusee')va(n+1);else aide()},900)};
 addEventListener('error',e=>{er.push(e.message?String(e.message).slice(0,110)+(e.lineno?' ('+e.lineno+':'+e.colno+')':''):'fichier non chargé');if(!window.LDB)return rate();const t=performance.now();ne=t-te<400?ne+1:1;te=t;if(ne>20)plante('Le jeu a planté.')},true);
 addEventListener('unhandledrejection',e=>er.push(String(e.reason).slice(0,110)));
@@ -2669,7 +2669,7 @@ if(!am_.duo){am_.duo=1;am_.n=0}am_.l=0;if(!AMI.includes(am_.n))am_.n=0;
 const direct_=()=>!!T?.o.live,maint=()=>performance.now();
 const LETTRES='BCDFGHJKLMNPRSTVWXZ',codeSalle=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(x=>LETTRES[x%19]).join('');
 const dire=m=>{try{DIR.c?.dire(m)}catch(e){}};
-const VERSION='554165d9';
+const VERSION='53e92cb8';
 /* ============ RECORD COMMUN PAR MAP ============
    Une base Firebase lue et écrite par de simples requêtes. Chaque téléphone a un identifiant anonyme et n'écrit que son propre meilleur temps.
    Tout part tout seul ; sans pseudo, le joueur s'appelle « Joueur 482 ». Tant que url est vide, tout reste caché. Changer serie si les tracés changent. */
